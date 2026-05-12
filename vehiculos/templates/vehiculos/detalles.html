@@ -1,0 +1,215 @@
+{% extends "web/components/base.html" %}
+{% load humanize %}
+{% load static %}
+
+{% block title %}AutoVista - Detalles{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'vehiculos/styles/detalles.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <main class="main">
+
+    <h1>
+      {{ v.anio }} {{ v.modelo }}
+      <span class="badge">{{ v.tipo }}</span>
+    </h1>
+
+    <p class="sub">
+      <i class="fa fa-location-dot"></i> Neiva Norte ·
+      <i class="fa fa-road"></i> {{ v.kilometraje }} km ·
+      <i class="fa fa-gas-pump"></i> {{ v.combustible }} ·
+      Agregado hace . días
+    </p>
+
+    <div class="main-img">
+      <img src="{{ v.fotos.first.imagen_url }}">
+    </div>
+
+    <div class="thumbs">
+      {% if vehiculo_foto %}
+        {% for foto in vehiculo_foto %}
+          <div class="thumb"><img src="{{ foto.imagen_url }} " alt="vista frontal"></div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+
+
+   <section class="box">
+    <h3>Especificaciones principales</h3>
+    <div class="specs-grid">
+      <div class="spec-item">
+        <span class="spec-name">Kilometraje</span>
+        <span class="spec-value">0 km</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-name">Combustible</span>
+        <span class="spec-value">Gasolina</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-name">Transmisión</span>
+        <span class="spec-value">Automática</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-name">Motor</span>
+        <span class="spec-value">3.0L Turbo</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-name">Color exterior</span>
+        <span class="spec-value">Blanco</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-name">Tracción</span>
+        <span class="spec-value">AWD</span>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <aside class="sidebar">
+    {% if user.is_authenticated %}
+      <div class="actions">
+        <div class="action"><i class="fa fa-calendar"></i> Agendar prueba</div>
+        <div class="action"><i class="fa fa-file-invoice"></i> Enviar cotización</div>
+        <div class="action"><i class="fa fa-car"></i> Reservar unidad</div>
+        <div class="action"><i class="fa fa-file-signature"></i> Preparar propuesta</div>
+      </div>
+      <div class="box">
+        <h3>Cliente principal</h3>
+
+        <div class="client">
+          <div class="avatar"><i class="fa fa-user"></i></div>
+          <div>
+            <b>Carla Martínez</b>
+            <p>Última interacción hoy</p>
+          </div>
+        </div>
+
+        <div class="info">
+          <p><i class="fa fa-phone"></i> +52 55 1234 5678</p>
+          <p><i class="fa fa-money-bill"></i> $90k - $110k</p>
+        </div>
+
+        <div class="buttons">
+          <button><i class="fa fa-phone"></i> Llamar</button>
+          <button><i class="fa fa-comment"></i> WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Estado</h3>
+        <p><b>Negociación activa</b></p>
+        <p>Precio: $95,000</p>
+        <p>Oferta: $92,500</p>
+        <p>Probabilidad: 70%</p>
+      </div>
+
+      <div class="box">
+        <h3>Próximos pasos</h3>
+        <ul>
+          <li>Prueba de manejo confirmada</li>
+          <li>Enviar propuesta</li>
+          <li>Seguimiento</li>
+        </ul>
+      </div>
+    {% else %}
+      <section class="cta-box">
+        <h1>
+          {{ v.anio }} {{ v.modelo }}
+        </h1>
+
+        <h2 class="price">${{ v.precio|floatformat:0|intcomma }}</h2>
+        <p class="cta-sub">Financiamiento desde $1,850 / mes</p>
+
+        <div class="cta-buttons">
+          <button class="cta-btn primary"
+                  onclick="abrirModal({{ v.id }} , 'aasd')">
+            <i class="fa fa-file-invoice"></i> Solicitar cotización
+          </button>
+          </div>
+      </section>
+
+          <section class="box">
+            <h3>Habla con un asesor</h3>
+
+            <div class="contact-buttons">
+              <a href="https://www.whatsapp.com/" class="contact-btn phone">
+                <i class="fa fa-phone"></i> Llamar
+              </a>
+
+              <a href="https://www.whatsapp.com/" target="_blank" class="contact-btn whatsapp">
+                <i class="fa fa-comment-dots"></i> WhatsApp
+              </a>
+            </div>
+          </section>
+
+          <section class="box">
+            <h3>Opciones</h3>
+
+            <div class="extra-actions">
+              <div class="extra">
+                <i class="fa fa-heart"></i>
+                Guardar
+              </div>
+
+              <div class="extra">
+                <i class="fa fa-share-nodes"></i>
+                Compartir
+              </div>
+
+              <div class="extra">
+                <i class="fa fa-scale-balanced"></i>
+                Comparar
+              </div>
+            </div>
+          </section>
+
+        </div>
+    {% endif %}
+        
+  </aside>
+
+</div>
+
+<dialog id="modalCotizacion" class="modal">
+
+  <form method="post" action="{% url 'crear_cotizacion' %}" class="form-box modal-content">
+    {% csrf_token %}
+
+    <button type="button" class="cerrar" onclick="cerrarModal()">✖</button>
+
+    <h3>Solicitar cotización</h3>
+    <p>Completa el formulario y un asesor te contactará pronto.</p>
+
+    <input type="hidden" name="id" id="vehiculoId">
+
+
+    <div class="vehiculo-info">
+      <strong>Vehículo:</strong>
+      <span id="vehiculoNombre">{{ v.anio }} {{ v.modelo }}</span>
+    </div>
+
+    <div class="form-grid">
+      <h3>Datos Personales</h3>
+      <input type="text" name="nombre" placeholder="Nombre" required>
+      <input type="text" name="apellido" placeholder="Apellidos" required>
+      <h3>Contacto</h3>
+      <input type="email" name="correo" placeholder="Correo Electrónico" required>
+      <input type="text" name="telefono" placeholder="Teléfono" required>
+    </div>
+
+    <textarea name="mensaje" placeholder="Tu mensaje (opcional)"></textarea>
+
+    <button type="submit" class="btn-enviar" >Enviar Solicitud</button>
+
+  </form>
+
+</dialog>
+<script src="{% static 'vehiculos/js/modal.js' %}"></script>
+
+{% endblock %}

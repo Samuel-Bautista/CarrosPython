@@ -1,0 +1,84 @@
+{% extends "web/components/base.html" %}
+{% load static %}
+{% load humanize %}
+
+
+{% block title %}Inicio{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'web/styles/nosotros.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+  <h1>Sobre Nosotros</h1>
+  <p>En AutoVista trabajamos para ofrecerte una experiencia confiable, transparente y enfocada en ayudarte a encontrar el vehículo ideal.</p>
+</div>
+
+<div class="section">
+  <div class="image"></div>
+  <div class="text">
+    <h2>Nuestra Historia</h2>
+    <p>
+      AutoVista nace con el propósito de transformar la manera en que las personas compran y venden vehículos,
+      priorizando la confianza, la claridad en los procesos y la atención personalizada.
+    </p>
+    <p>
+      Con el paso del tiempo, hemos consolidado un equipo comprometido en brindar soluciones accesibles,
+      acompañando a cada cliente en cada etapa de su decisión.
+    </p>
+  </div>
+</div>
+
+<div class="features">
+  <div class="card">
+    <i class="fa-solid fa-hand-holding-dollar"></i>
+    <h4>Financiamiento Flexible</h4>
+    <p>Opciones adaptadas a tu presupuesto, con procesos claros y accesibles.</p>
+  </div>
+
+  <div class="card">
+    <i class="fa-solid fa-shield-check"></i>
+    <h4>Garantía Certificada</h4>
+    <p>Vehículos revisados bajo estándares que respaldan su calidad.</p>
+  </div>
+
+  <div class="card">
+    <i class="fa-solid fa-scale-balanced"></i>
+    <h4>Valoración Justa</h4>
+    <p>Precios competitivos basados en análisis reales del mercado.</p>
+  </div>
+
+  <div class="card">
+    <i class="fa-solid fa-star"></i>
+    <h4>Servicio Premium</h4>
+    <p>Atención cercana y profesional en cada etapa del proceso.</p>
+  </div>
+</div>
+
+<div class="team">
+  <h2>Nuestro Equipo</h2>
+
+  <div class="team-grid">
+    <div class="member">
+      <div class="avatar"></div>
+      <h4>Samuel Bautista</h4>
+      <p>Especialista en Logística y Distribución de Documentos</p>
+    </div>
+
+    <div class="member">
+      <div class="avatar"></div>
+      <h4>x</h4>
+      <p>Especialista en Financiamiento</p>
+    </div>
+
+    <div class="member">
+      <div class="avatar"></div>
+      <h4>x</h4>
+      <p>Servicio Técnico</p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

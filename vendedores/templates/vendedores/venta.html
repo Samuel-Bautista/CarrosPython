@@ -1,0 +1,72 @@
+{% extends "web/components/base.html" %}
+{% load static %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'vendedores/styles/venta.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Generar venta</h2>
+<form method="post" id="form-venta">
+  <div class="solicitudes-layout">
+    <div class="form-section">  
+        {% csrf_token %}
+
+        <h3>Datos del cliente</h3>
+
+        <label for="buscar-cliente">Buscar cliente por teléfono</label>
+        <input type="text" id="buscar-cliente" placeholder="Teléfono o nombre">
+        <ul id="resultados-clientes" class="dropdown"></ul>
+
+        <label for="nombre_1">Nombre</label>
+        <input type="text" name="nombre_1" id="nombre_1" placeholder="Nombre">
+
+        <label for="nombre_2">Segundo nombre</label>
+        <input type="text" name="nombre_2" id="nombre_2" placeholder="Segundo nombre">
+
+        <label for="apellido_1">Apellido</label>
+        <input type="text" name="apellido_1" id="apellido_1" placeholder="Apellido">
+
+        <label for="apellido_2">Segundo apellido</label>
+        <input type="text" name="apellido_2" id="apellido_2" placeholder="Segundo apellido">
+
+        <label for="telefono">Teléfono</label>
+        <input type="text" name="telefono" id="telefono" placeholder="Teléfono">
+
+        <label for="correo">Correo</label>
+        <input type="email" name="correo" id="correo" placeholder="Correo">
+
+        <label for="cedula">Cédula</label>
+        <input type="text" name="cedula" id="cedula" placeholder="Cédula">
+
+        <button type="button" id="btn-limpiar">Limpiar cliente</button>
+    </div>
+    <div class="form-section">
+      <h3>Vehículo</h3>
+
+        <label for="buscar-vehiculo">Buscar vehículo</label>
+        <input type="text" id="buscar-vehiculo" placeholder="Placa, marca o modelo">
+
+        <ul id="resultados-vehiculos" class="dropdown"></ul>
+
+        <input type="hidden" name="vehiculo_id" id="vehiculo_id">
+
+        <div id="vehiculo-seleccionado" class="vehiculo-preview"></div>
+
+        <label for="precio">Precio de venta</label>
+        <input type="number" id="precio" placeholder="Precio acordado">
+    </div>
+  </div>
+    <button type="button" id="btn-vender" class="btn-vender">
+      Vender vehículo
+    </button>
+</form>
+
+<script src="{% static 'vendedores/js/venta.js' %}"></script>
+<script src="{% static 'vendedores/js/limpiarVenta.js' %}"></script>
+<script src="{% static 'vendedores/js/ventaVehiculos.js' %}"></script>
+<script src="{% static 'vendedores/js/vender.js' %}"></script>
+
+{% endblock %}

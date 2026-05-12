@@ -1,0 +1,21 @@
+<header class="topbar">
+  <div class="logo"><i class="fa fa-car"></i> AutoVista</div>
+<!-- CAMBIAR DETALLES EN NAV CUANDO ESTEN LAS VISTAS DE FINANCIACION, SERVICIOS, ETC. -->
+<nav>
+  <a href="{% url 'index' %}" class="{% if request.path == '/' %}active{% endif %}">Inicio</a>
+  <a href="{% url 'buscar' %}" class="{% if request.path == '/buscar' %}active{% endif %}">Inventario</a>
+  <!--<a href="{% url 'index' %}" class="{% if request.path == '/financiacion' %}active{% endif %}">Financiación</a>
+  <a href="{% url 'index' %}" class="{% if request.path == '/servicios' %}active{% endif %}">Servicios</a>
+-->
+  {% if user.is_authenticated %}
+    <a href="{% url 'dashboard' %}" class="{% if request.path == '/dashboard' %}active{% endif %}">Dashboard</a>
+  {% else %}
+    <a href="{% url 'contacto' %}" class="{% if request.path == '/contacto' %}active{% endif %}">Contacto</a>
+  {% endif %}
+</nav>
+
+  <div class="search-box">
+    <i class="fa fa-search"></i>
+    <input placeholder="Buscar">
+  </div>
+</header>

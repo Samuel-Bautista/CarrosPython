@@ -1,0 +1,82 @@
+{% extends "web/components/base.html" %}
+{% load static %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'vendedores/styles/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+  <h1>Hola, {{ user.username }}</h1>
+  <p class="subtitle">Tienes 3 citas y 5 tareas para hoy.</p>
+
+  <a href="/venta" class="btn btn-link">
+    Generar venta
+  </a>
+  <a href="/registrarVehiculo" class="btn btn-link">
+    Registrar vehiculo
+  </a>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-header">
+        <span class="icon blue">↺</span>
+        <span class="green">+2</span>
+      </div>
+      <h2>{{ total_unidades }}</h2>
+      <p>Unidades mes</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon green">📈</span>
+        <span class="green">+15%</span>
+      </div>
+      <h2>$4.2k</h2>
+      <p>Comisiones ganadas</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon orange">🔥</span>
+      </div>
+      <h2>{{ total }}</h2>
+      <p>Solicitudes de cotización totales</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon gray">📅</span>
+      </div>
+      <h2>3</h2>
+      <p>Citas hoy</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h3>Solicitudes</h3>
+      <a href="/solicitudes">Ver Solicitudes</a>
+    </div>
+    {% if cotizaciones %}
+        {% for c in cotizaciones %}
+          <div class="lead">
+            <img src="{{ c.foto_url }}" alt="">
+            <div class="lead-info">
+              <p class="title">Solicitud de cotizaciones</p>
+              <small>{{ c.nombre }} {{ c.apellido|default:"" }} • {{ c.vehiculo }}</small>
+            </div>
+          </div>
+    {% endfor %}
+      {% else %}
+        <p>No se encontraron solicitudes con esos filtros </p>
+      {% endif %}
+
+  </div>
+
+</div>
+
+{% endblock %}

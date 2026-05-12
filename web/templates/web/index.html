@@ -1,0 +1,90 @@
+{% extends "web/components/base.html" %}
+{% load static %}
+{% load humanize %}
+
+
+{% block title %}Inicio{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'web/styles/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Encuentra el vehículo<br>perfecto para ti</h1>
+    <p>
+      Descubre nuestra amplia selección de autos nuevos y seminuevos certificados.
+    </p>
+    <div class="hero-buttons">
+      <a href="/buscar"><i class="fa fa-search"></i> Buscar Autos</a>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2022_Chevrolet_Onix_RS_1.0_Turbo.jpg/500px-2022_Chevrolet_Onix_RS_1.0_Turbo.jpg" alt="Mercedes-Benz CLA 180 vista frontal">
+  </div>
+</section>
+
+<section class="container brands" aria-label="Marcas destacadas">
+  <img src="https://www.shutterstock.com/image-vector/vinnytsia-ukraine-february-8-2024-260nw-2422967371.jpg" alt="Logo Honda" />
+</section>
+
+<section class="cars">
+  <div class="section-header">
+    <h2>Vehículos Destacados</h2>
+    <a href="/buscar">Ver todo →</a>
+  </div>
+
+  <div class="grid">
+    {% if vehiculos %}
+        {% for v in vehiculos %}
+          <div class="card">
+            <span class="badge">{{ v.estado }}</span>
+            <img src="{{ v.fotos.first.imagen_url }}" alt="">
+            <h3>{{ v.anio }} {{ v.modelo }}</h3>
+            <p class="price">${{ v.precio|floatformat:0|intcomma }}</p>
+            <a class="btn-light full" href="{% url 'detalles' v.id %}">Ver Detalles</a>
+          </div>
+        {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="benefits">
+  <h2>¿Por qué elegir AutoVista?</h2>
+  <p>Ofrecemos una experiencia de compra transparente y segura</p>
+
+  <div class="benefits-grid">
+
+    <div class="benefit">
+      <i class="fa fa-credit-card"></i>
+      <h4>Financiamiento Flexible</h4>
+      <p>Opciones de pago diseñadas para ajustarse a tu presupuesto, con condiciones 
+        claras y sin complicaciones.</p>
+    </div>
+
+    <div class="benefit">
+      <i class="fa fa-shield-alt"></i>
+      <h4>Garantía Certificada</h4>
+      <p>Cada vehículo pasa por un proceso de inspección detallado para brindarte
+         confianza y respaldo en tu compra.</p>
+    </div>
+
+    <div class="benefit">
+      <i class="fa fa-chart-line"></i>
+      <h4>Valoración Justa</h4>
+      <p>Evaluamos tu vehículo de forma transparente para ofrecerte un precio 
+        competitivo acorde al mercado.</p>
+    </div>
+
+    <div class="benefit">
+      <i class="fa fa-tools"></i>
+      <h4>Servicio Premium</h4>
+      <p>Te acompañamos en cada paso con atención personalizada y un enfoque en 
+        brindarte la mejor experiencia.</p>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

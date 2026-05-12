@@ -1,0 +1,243 @@
+{% extends "web/components/base.html" %}
+{% load static %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'vendedores/styles/venta.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Generar venta</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="error">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<form method="post" id="form-venta">
+    {% csrf_token %}
+
+    <div class="solicitudes-layout">
+        <div class="form-section">  
+
+            <h3>Datos del Vehículo</h3>
+
+            <label for="marca">Marca</label>
+            <input 
+                type="text" 
+                name="marca" 
+                id="marca" 
+                placeholder="Marca del vehículo"
+                value="{{ datos.marca }}"
+            >
+
+            <label for="modelo">Modelo</label>
+            <input 
+                type="text" 
+                name="modelo" 
+                id="modelo" 
+                placeholder="Modelo"
+                value="{{ datos.modelo }}"
+            >
+
+            <label for="color">Color</label>
+            <input 
+                type="text" 
+                name="color" 
+                id="color" 
+                placeholder="Color"
+                value="{{ datos.color }}"
+            >
+
+            <label for="vin">VIN</label>
+            <input 
+                type="text" 
+                name="vin" 
+                id="vin" 
+                placeholder="Número VIN"
+                value="{{ datos.vin }}"
+            >
+
+            <label for="placa">Placa</label>
+            <input 
+                type="text" 
+                name="placa" 
+                id="placa" 
+                placeholder="ABC123"
+                maxlength="6"
+                pattern="[A-Za-z]{3}[0-9]{3}"
+                title="La placa debe tener 3 letras y 3 números"
+                value="{{ datos.placa }}"
+            >
+
+            <label for="anio">Año</label>
+            <input 
+                type="number" 
+                name="anio" 
+                id="anio" 
+                placeholder="Año"
+                min="1900"
+                max="2099"
+                value="{{ datos.anio }}"
+            >
+
+            <label for="tipo">Tipo</label>
+            <select name="tipo" id="tipo">
+                <option value="">Seleccione</option>
+
+                <option value="nuevo"
+                    {% if datos.tipo == "nuevo" %}selected{% endif %}>
+                    Nuevo
+                </option>
+
+                <option value="usado"
+                    {% if datos.tipo == "usado" %}selected{% endif %}>
+                    Usado
+                </option>
+            </select>
+
+            <label for="kilometraje">Kilometraje</label>
+            <input 
+                type="number" 
+                name="kilometraje" 
+                id="kilometraje" 
+                placeholder="Kilometraje"
+                min="0"
+                value="{{ datos.kilometraje }}"
+            >
+
+            <label for="combustible">Combustible</label>
+            <select name="combustible" id="combustible">
+
+                <option value="">Seleccione</option>
+
+                <option value="gasolina"
+                    {% if datos.combustible == "gasolina" %}selected{% endif %}>
+                    Gasolina
+                </option>
+
+                <option value="diesel"
+                    {% if datos.combustible == "diesel" %}selected{% endif %}>
+                    Diesel
+                </option>
+
+                <option value="hibrido"
+                    {% if datos.combustible == "hibrido" %}selected{% endif %}>
+                    Híbrido
+                </option>
+
+                <option value="electrico"
+                    {% if datos.combustible == "electrico" %}selected{% endif %}>
+                    Eléctrico
+                </option>
+
+            </select>
+
+            <label for="transmision">Transmisión</label>
+            <select name="transmision" id="transmision">
+
+                <option value="">Seleccione</option>
+
+                <option value="manual"
+                    {% if datos.transmision == "manual" %}selected{% endif %}>
+                    Manual
+                </option>
+
+                <option value="automatica"
+                    {% if datos.transmision == "automatica" %}selected{% endif %}>
+                    Automática
+                </option>
+
+            </select>
+
+            <label for="motor">Motor</label>
+            <input 
+                type="text" 
+                name="motor" 
+                id="motor" 
+                placeholder="Ej: 2.0 Turbo"
+                value="{{ datos.motor }}"
+            >
+
+            <label for="traccion">Tracción</label>
+            <select name="traccion" id="traccion">
+
+                <option value="">Seleccione</option>
+
+                <option value="4x2"
+                    {% if datos.traccion == "4x2" %}selected{% endif %}>
+                    4x2
+                </option>
+
+                <option value="4x4"
+                    {% if datos.traccion == "4x4" %}selected{% endif %}>
+                    4x4
+                </option>
+
+                <option value="awd"
+                    {% if datos.traccion == "awd" %}selected{% endif %}>
+                    AWD
+                </option>
+
+                <option value="fwd"
+                    {% if datos.traccion == "fwd" %}selected{% endif %}>
+                    FWD
+                </option>
+
+                <option value="rwd"
+                    {% if datos.traccion == "rwd" %}selected{% endif %}>
+                    RWD
+                </option>
+
+            </select>
+
+            <label for="precio">Precio</label>
+            <input 
+                type="number" 
+                name="precio" 
+                id="precio" 
+                placeholder="Precio del vehículo"
+                min="10000000"
+                value="{{ datos.precio }}"
+            >
+
+            <h4>URLs de Imágenes</h4>
+
+            <div id="contenedor-imagenes">
+
+                {% if imagenes %}
+                    {% for img in imagenes %}
+                        <input 
+                            type="url" 
+                            name="imagenes[]" 
+                            class="input-imagen" 
+                            placeholder="https://ejemplo.com/imagen.jpg"
+                            value="{{ img }}"
+                        >
+                    {% endfor %}
+                {% else %}
+                    <input 
+                        type="url" 
+                        name="imagenes[]" 
+                        class="input-imagen" 
+                        placeholder="https://ejemplo.com/imagen.jpg"
+                    >
+                {% endif %}
+
+            </div>
+
+            <button type="submit">
+                Guardar
+            </button>
+
+        </div>
+    </div>
+</form>
+
+<script src="{% static 'vendedores/js/AgregarImagenes.js' %}"></script>
+
+{% endblock %}

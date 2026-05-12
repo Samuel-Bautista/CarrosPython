@@ -1,0 +1,85 @@
+{% extends "web/components/base.html" %}
+{% load static %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'web/styles/contacto.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+  <h1>Ponte en Contacto</h1>
+  <p>Estamos aquí para responder a tus preguntas, programar pruebas de manejo o ayudarte con el servicio de tu vehículo.</p>
+</div>
+
+<div class="container">
+  <div class="info">
+
+    <div class="info-box">
+      <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+      <div>
+        <h4>Ubicación Principal</h4>
+        <p>Av. Segunda 26a23 Cra. 1<br>Neiva, Huila</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="icon"><i class="fa-solid fa-clock"></i></div>
+      <div>
+        <h4>Horario de Atención</h4>
+        <p>Lunes a Viernes: 9:00 AM - 6:00 PM<br>
+        Sábados: 9:00 AM - 4:00 PM<br>
+        Domingos: 10:00 AM - 4:00 PM</p>
+      </div>
+    </div>
+
+    <div class="phones">
+      <p><i class="fa-solid fa-phone"></i> Ventas <span>(+57) 1234-5678</span></p>
+      <p><i class="fa-solid fa-wrench"></i> Servicio <span>(+57) 1234-5679</span></p>
+      <p><i class="fa-solid fa-gear"></i> Refacciones <span>(+57) 1234-5680</span></p>
+    </div>
+
+    <div class="map">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!4v1776127144706!6m8!1m7!1sg1iTsrVN2YS93k6DR2Ov-g!2m2!1d2.942218294448435!2d-75.29786323859351!3f301.58466561293267!4f14.98372150220358!5f1.6393418357314498" 
+        width="600" 
+        height="450" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    </div>
+  </div>
+
+  <div class="form-box">
+    <h3>Envíanos un mensaje</h3>
+    <p>Completa el formulario y un asesor se comunicará contigo en breve.</p>
+
+    <div class="form-grid">
+      <input type="text" placeholder="Nombre">
+      <input type="text" placeholder="Apellidos">
+      <input type="email" placeholder="Correo Electrónico">
+      <input type="text" placeholder="Teléfono">
+      <select class="full">
+        <option>Departamento de interés</option>
+        <option>Solicitar Cotizacion</option>
+        <option>Solicitar Prueba de manejo</option>
+      </select>
+    </div>
+
+    <textarea placeholder="Tu mensaje"></textarea>
+
+    <button>Enviar Mensaje</button>
+
+    <div class="footer-note">
+      
+    </div>
+  </div>
+
+</div>
+
+
+{% endblock %}

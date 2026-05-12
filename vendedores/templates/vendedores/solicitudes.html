@@ -1,0 +1,58 @@
+{% extends "web/components/base.html" %}
+{% load static %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'vendedores/styles/solicitudes.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="solicitudes-layout">
+
+  <div class="solicitudes-list">
+
+      {% for c in cotizaciones %}
+        <button type="button"
+                class="solicitud-item {% if forloop.first %}active{% endif %}"
+                data-id="{{ c.id }}"
+                data-nombre="{{ c.cliente.nombre_1 }}"
+                data-apellido="{{ c.cliente.apellido_1 }}"
+                data-correo="{{ c.cliente.correo }}"
+                data-telefono="{{ c.cliente.telefono }}"
+                data-fecha="{{ c.fecha_solicitud }}"
+                data-vehiculo="{{ c.vehiculo }}"
+                data-comentario="{{ c.comentario }}"
+                data-estado="{{ c.estado }}">
+
+          <h4>{{ c.nombre }} {{ c.apellido|default:"" }}</h4>
+          <p>{{ c.vehiculo }}</p>
+
+        </button>
+      {% endfor %}
+
+  </div>
+
+  <div class="solicitud-detail">
+
+    <h2 id="vehiculo"></h2>
+
+    <p><strong>Cliente:</strong> <span id="cliente"></span></p>
+    <p><strong>Correo:</strong> <span id="correo"></span></p>
+    <p><strong>Teléfono:</strong> <span id="telefono"></span></p>
+    <p><strong>Estado:</strong> <span id="estado"></span></p>
+    <p><strong>Fecha:</strong> <span id="fecha_solicitud"></span></p>
+    <hr>
+
+    <p><strong>Comentario:</strong></p>
+    <p id="comentario"></p>
+
+    <button id="btn-responder">Responder</button>
+
+  </div>
+
+</div>
+<script src="{% static 'vendedores/js/script.js' %}"></script>
+
+{% endblock %}

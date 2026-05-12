@@ -1,0 +1,54 @@
+.solicitudes-layout {
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 120px);
+}
+
+.solicitudes-list {
+  width: 320px;
+  background: white;
+  border-radius: 10px;
+  overflow-x: hidden;
+}
+
+.solicitud-item {
+  all: unset;
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.solicitud-item:hover {
+  background: #f3f4f6;
+}
+
+.solicitud-item.active {
+  background: #e0e7ff;
+}
+
+.solicitud-item h4 {
+  font-size: 14px;
+}
+
+.solicitud-item p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.solicitud-item span {
+  font-size: 12px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.solicitud-detail {
+  flex: 1;
+  display: block;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-y: auto;
+}

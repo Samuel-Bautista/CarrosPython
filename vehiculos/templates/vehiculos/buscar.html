@@ -1,0 +1,99 @@
+{% extends "web/components/base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}AutoVista{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'vehiculos/styles/grid.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+
+<form method="get">
+  <aside class="sidebar">
+
+    <h4>Condición</h4>
+    <label>
+      <input type="checkbox" name="tipo" value="nuevo"
+      {% if "nuevo" in tipos %}checked{% endif %}>
+      Nuevos
+    </label>
+
+    <label>
+      <input type="checkbox" name="tipo" value="usado"
+      {% if "usado" in tipos %}checked{% endif %}>
+      Usados
+    </label>
+
+    <h4>Año</h4>
+    <label>
+      <input type="number" name="anio"
+      value="{{ anio}}">
+    </label>
+
+    <h4>Precio</h4>
+    <p>Máximo: <span id="maxText">
+      {{ precio_max|default:"150000000" }}
+    </span></p>
+
+    <input type="range"
+           name="precio_max"
+           min="10000000"
+           max="150000000"
+           step="1000000"
+           value="{{ precio_max|default:'150000000' }}"
+           oninput="maxText.innerText=this.value">
+
+    <button type="submit">Filtrar</button>
+
+  </aside>
+</form>
+  <main class="content">
+
+    <div class="header-content">
+      <div>
+        <h2>Inventario de Vehículos</h2>
+        <p class="results">Mostrando resultados</p>
+      </div>
+
+      <select>
+        <option>Ordenar por: Recomendados</option>
+      </select>
+    </div>
+
+    <div class="grid">
+      {% if vehiculos %}
+        {% for v in vehiculos %}
+          <div class="card">
+            <span class="badge">{{ v.estado }}</span>
+
+            <div class="img-placeholder">
+              <img src="{{ v.fotos.first.imagen_url }}" alt="{{ v.marca }}">
+            </div>
+
+            <h3>{{ v.anio }} {{ v.modelo }}</h3>
+
+            <p class="meta">
+              <i class="fa fa-road">{{ v.kilometraje }}</i> {{ v.kilometraje }}
+              <i class="fa fa-gas-pump"></i> {{ v.combustible }}
+              <i class="fa fa-cogs"></i> {{ v.transmision }}
+            </p>
+
+            <div class="card-footer">
+              <span class="price">${{ v.precio|floatformat:0|intcomma }}</span>
+              <a href="{% url 'detalles' v.id %}">Ver Detalles</a>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No se encontraron vehículos con esos filtros </p>
+      {% endif %}
+
+    </div>
+
+  </main>
+</div>
+
+{% endblock %}
